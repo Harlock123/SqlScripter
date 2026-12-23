@@ -25,6 +25,27 @@ For every selected object the script contains:
 The output is placed in the `SyntaxHighlightingTextBox` with its language set to
 `MsSql`, so it is colourised as T-SQL and can be edited or copied out.
 
+## Download and install
+
+Every push to `main` refreshes the **Latest build (main)** pre-release, and each `v*` tag makes a release, on
+[the Releases page](https://github.com/Harlock123/SqlScripter/releases). One download per system, each a single
+self-contained program (no .NET to install):
+
+- **Windows** (`win-x64`, `win-arm64`): unzip and run `SqlScripter.exe`.
+- **macOS** (`osx-arm64` for Apple silicon, `osx-x64` for Intel): untar and open `SqlScripter.app`. It isn't
+  signed with an Apple developer ID, so the first time macOS won't open it: choose **Done**, then open
+  **System Settings › Privacy & Security**, scroll down to the note about SqlScripter and click **Open Anyway**
+  (and again with your password). If macOS says instead that the app "is damaged and can't be opened", clear the
+  download mark once in Terminal, in the folder the app is in, then open it:
+  ```bash
+  xattr -dr com.apple.quarantine SqlScripter.app
+  ```
+- **Linux** (`linux-x64`, `linux-arm64`): untar and run `./SqlScripter`. To put it in the app launcher with its
+  icon, run `./SqlScripter install-desktop` once (`uninstall-desktop` takes it out again; run it again if you
+  move the program).
+
+`SqlScripter --version` prints the version and exits.
+
 ## Running from source
 
 ```bash
@@ -82,7 +103,8 @@ the .NET SDK:
 ```bash
 dotnet publish SqlScripter.csproj -c Release -r win-arm64 \
   --self-contained true -p:PublishSingleFile=true \
-  -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
+  -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true \
+  -p:EnableCompressionInSingleFile=true
 ```
 
 Supported runtime identifiers: `win-x64`, `win-arm64`, `osx-x64`, `osx-arm64`,

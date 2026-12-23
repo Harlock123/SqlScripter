@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- SqlScripter's icon: a T-SQL script page with a round "drop and recreate" arrow, on the dark panel the AVA
+       apps share. The source of AppIcon.ico, AppIcon.png and AppIcon.icns: run make-icons.sh after changing it.
+       AppIcon-small.svg is the same picture with fewer lines, for 24 px and under. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#16161e"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3e8ff"/>
+      <stop offset="1" stop-color="#b4bde6"/>
+    </linearGradient>
+    <linearGradient id="disc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb787"/>
+      <stop offset="1" stop-color="#f7814a"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#panel)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#ff9e64" stroke-opacity="0.55" stroke-width="5"/>
+
+  <!-- the script page, corner folded -->
+  <path d="M44 34 H134 L170 70 V206 Q170 216 160 216 H54 Q44 216 44 206 Z" fill="url(#page)"/>
+  <path d="M134 34 V62 Q134 70 142 70 H170 Z" fill="#8c95c4"/>
+  <!-- lines of T-SQL: a keyword, then indented statements -->
+  <g stroke-linecap="round" stroke-width="12" fill="none">
+    <path d="M64 92 H108" stroke="#bb6af7"/>
+    <path d="M64 120 H120" stroke="#3d59a1"/>
+    <path d="M80 146 H132" stroke="#3d59a1"/>
+    <path d="M80 172 H112" stroke="#3d59a1"/>
+  </g>
+
+  <!-- drop and recreate: a round arrow pair on an orange disc -->
+  <circle cx="178" cy="178" r="58" fill="url(#disc)" stroke="#1a1b26" stroke-width="5"/>
+  <g fill="none" stroke="#1a1b26" stroke-width="15" stroke-linecap="round">
+    <path d="M150 172 A29 29 0 0 1 200 158"/>
+    <path d="M206 184 A29 29 0 0 1 156 198"/>
+  </g>
+  <path d="M188 148 L216 144 L208 172 Z" fill="#1a1b26" stroke="#1a1b26" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M168 208 L140 212 L148 184 Z" fill="#1a1b26" stroke="#1a1b26" stroke-width="4" stroke-linejoin="round"/>
+</svg>

@@ -26,6 +26,7 @@ for rid in $RIDS; do
     --self-contained true \
     -p:PublishSingleFile=true \
     -p:IncludeNativeLibrariesForSelfExtract=true \
+    -p:IncludeAllContentForSelfExtract=true \
     -p:EnableCompressionInSingleFile=true \
     -o "$OUT_ROOT/$rid"
 done

@@ -13,17 +13,23 @@ Linux.
 ## Commands
 
 ```bash
-dotnet build SqlScripter.sln
+dotnet build SqlScripter.sln -warnaserror
+dotnet test SqlScripter.sln                  # tests/SqlScripter.Tests: the Linux desktop entry
 dotnet run                                   # needs a reachable SQL Server to do anything useful
 ./publish-all.sh [outRoot] ["rid,rid"]       # self-contained single-file builds into publish/<rid>/
 ```
 
-`publish-all.ps1` does the same on Windows. There are no tests yet.
+`publish-all.ps1` does the same on Windows. CI (`.github/workflows/build.yml`) builds, tests and publishes all six
+runtimes on every push, refreshes the `latest` pre-release from `main`, and makes a release for each `v*` tag.
 
 ## Layout
 
-- `SqlScripter.csproj`: the only project (`net9.0`, nullable on, compiled bindings by default). It lists six
+- `SqlScripter.csproj`: the app (`net9.0`, nullable on, compiled bindings by default). It lists six
   runtime identifiers: win, osx and linux, each x64 and arm64.
+- `Program.cs`: `--version`/`-v` prints `SqlScripter <version>` (from `<Version>` in the `.csproj`) and exits;
+  `install-desktop`/`uninstall-desktop` (Linux) go to `Desktop/DesktopEntry.cs`. Neither opens a window.
+- `tests/SqlScripter.Tests`: xunit; compiles `Desktop/DesktopEntry.cs` in directly (no Avalonia). The app's
+  `.csproj` excludes `tests/**` from its own globbing.
 - `Services/DatabaseService.cs`: tests a connection and lists user objects of type `U`, `V` and `P` from
   `sys.objects`.
 - `Services/SqlScriptGenerator.cs`: builds the script.
@@ -53,6 +59,20 @@ dotnet run                                   # needs a reachable SQL Server to d
 - **The screenshot harness is missing.** `screenshots.sh` and `make-usage-doc.sh` run `tools/Screenshots`, and
   the `.csproj` excludes `tools/**` for it, but that project is not in the repository. Those scripts fail until
   it is added back.
+- **The icon** is drawn in `Assets/AppIcon.svg` (and `Assets/AppIcon-small.svg`, on a pixel grid for 16 to 24
+  px). `Assets/make-icons.sh` renders them into `AppIcon.ico` (the .exe's `ApplicationIcon`, and every window's
+  `Icon`), `AppIcon.png` (embedded, for `install-desktop`) and `AppIcon.icns`; commit what it writes. A new window
+  needs `Icon="/Assets/AppIcon.ico"`. On macOS CI (a `macos-15` runner; the rest on Linux) puts the program in
+  `SqlScripter.app` with `AppIcon.icns` and `packaging/macos/Info.plist`, then `codesign --force --sign -` seals
+  the bundle ad hoc and `codesign --verify --deep --strict` checks it; the arm64 build must start there
+  (`--version`). There's no developer ID, so users click **Open Anyway** in System Settings › Privacy & Security
+  (fallback `xattr -dr com.apple.quarantine SqlScripter.app`); keep that in the README and
+  `packaging/release-install.md`. On Linux the desktop entry's `StartupWMClass` is the assembly name,
+  `SqlScripter`.
+- **One self-extracting file.** Publish with `PublishSingleFile`, self-contained,
+  `IncludeNativeLibrariesForSelfExtract` and `IncludeAllContentForSelfExtract` (the SDK warns about the second;
+  keep it). That makes `AppContext.BaseDirectory` the temporary unpack folder, so never read user files from
+  there. CI checks with `tools/check_single_file.py` (on Windows, SqlClient's SNI DLL must be packed inside).
 
 ## Making a change
 
